@@ -3,11 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NIA by Afrique | School Transition Readiness</title>
+  <title>NIA by Afrique | Youth Transition Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    body{margin:0;font-family:Manrope,Arial,sans-serif;background:#fff8ed;color:#111}
+    .app-shell{min-height:100vh;display:grid;grid-template-columns:280px minmax(0,1fr)}
+    .sidebar{background:#101010;color:white;padding:24px;display:flex;flex-direction:column;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none}
+    .brand img{width:58px;height:58px;object-fit:contain;background:#f7941d;border-radius:50%}
+    .nav-list{display:grid;gap:8px}.nav-item{border:0;border-radius:8px;padding:12px 14px;background:transparent;color:white;text-align:left;font-weight:800}.nav-item.active,.nav-item:hover{background:#f7941d;color:#111}
+    .main{padding:28px}.topbar,.hero-actions,.top-actions{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+    h1,h2,h3{font-family:"Space Grotesk",Manrope,sans-serif}h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:0}h2{font-size:clamp(1.6rem,4vw,3rem);margin:0 0 12px}
+    .view{display:none}.view.active{display:block}.hero-panel,.two-col,.workflow,.profile-layout,.passport-shell,.dashboard-body,.youth-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.8fr);gap:20px}
+    .hero-copy,.journey-card,.panel,.plain-section,.profile-card,.summary-card,.metric-card{background:white;border:1px solid #e6e2da;border-radius:8px;box-shadow:0 18px 45px rgba(17,17,17,.1);padding:24px}
+    .hero-copy{min-height:430px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(120deg,rgba(247,148,29,.18),rgba(255,255,255,.95))}
+    .hero-copy h2{font-size:clamp(2.3rem,7vw,5rem);line-height:1}.primary-btn,.secondary-btn,.ghost-btn{border-radius:8px;min-height:42px;padding:10px 15px;font-weight:800;border:0}.primary-btn{background:#111;color:white}.secondary-btn{background:#f7941d;color:#111}.ghost-btn{background:white;border:1px solid #e6e2da}
+    .pill-row,.life-map,.badge-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pill-row span,.life-map span,.badge-grid span,.badge{border-radius:999px;padding:8px 12px;background:#111;color:white;font-weight:800;font-size:.86rem}.pill-row.muted span{background:#eceff3;color:#111}
+    .form-grid,.slider-grid,.door-grid,.dashboard-grid,.score-strip,.insight-grid,.passport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.door-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+    label{display:grid;gap:8px;font-weight:800}input,select,textarea{width:100%;border:1px solid #d7d9dd;border-radius:8px;padding:12px}textarea{min-height:118px}.hidden{display:none!important}
+    .passport-card{padding:26px;border-radius:8px;color:white;background:linear-gradient(135deg,#111,#2a2a2a);box-shadow:0 18px 45px rgba(17,17,17,.1)}.passport-top{display:flex;gap:18px;align-items:center}.passport-top img{width:76px;height:76px;object-fit:contain;background:#f7941d;border-radius:50%}
+    @media(max-width:1050px){.app-shell,.hero-panel,.two-col,.workflow,.profile-layout,.passport-shell,.dashboard-body,.youth-grid{grid-template-columns:1fr}.sidebar{position:static;height:auto}.dashboard-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.main,.sidebar{padding:18px}.form-grid,.slider-grid,.door-grid,.dashboard-grid,.score-strip,.insight-grid,.passport-grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -22,11 +41,11 @@
 
       <nav class="nav-list" aria-label="Main navigation">
         <button class="nav-item active" data-route="home">Home</button>
+        <button class="nav-item" data-route="life">NIA Youth Transition</button>
         <button class="nav-item" data-route="school">NIA School</button>
         <button class="nav-item" data-route="profile">Readiness Profile</button>
         <button class="nav-item" data-route="passport">Afrique Passport</button>
         <button class="nav-item" data-route="dashboard">Cohort Dashboard</button>
-        <button class="nav-item" data-route="life">NIA Life</button>
       </nav>
 
       <div class="side-note">
@@ -38,12 +57,12 @@
     <main class="main">
       <header class="topbar">
         <div>
-          <p class="eyebrow">Grade 9 Transition Readiness</p>
-          <h1 id="pageTitle">NIA School</h1>
+          <p class="eyebrow">Youth Transition Intelligence</p>
+          <h1 id="pageTitle">NIA Youth Transition</h1>
         </div>
         <div class="top-actions">
           <button class="ghost-btn" id="seedDemoBtn">Load demo learners</button>
-          <button class="primary-btn" data-route="school">Start profile</button>
+          <button class="primary-btn" data-route="life">Start youth journey</button>
         </div>
       </header>
 
@@ -51,48 +70,49 @@
         <div class="hero-panel">
           <div class="hero-copy">
             <p class="tag">One NIA house. Two age-safe journeys.</p>
-            <h2>Help learners reflect before they choose.</h2>
-            <p>NIA School guides Grade 9 learners to understand strengths, pressure, support, pathway interests, and their next safe proof task before Senior School pathway selection.</p>
+            <h2>Guide young people from confusion to proof.</h2>
+            <p>NIA Youth Transition is the 2026 focus: a proof-first guide for work readiness, enterprise, leadership, inner stability, and relationships. NIA School sits beside it as the earlier pathway-reflection door for learners still in school.</p>
             <div class="hero-actions">
-              <button class="primary-btn" data-route="school">Open NIA School</button>
-              <button class="secondary-btn" data-route="life">Preview NIA Life</button>
+              <button class="primary-btn" data-route="life">Open NIA Youth Transition</button>
+              <button class="secondary-btn" data-route="school">Preview NIA School</button>
             </div>
           </div>
           <div class="journey-card">
             <div class="mini-logo">
               <img src="assets/afrique-logo.png" alt="">
             </div>
-            <h3>NIA School Output</h3>
+            <h3>NIA Youth Transition Output</h3>
             <ul class="check-list">
-              <li>Transition Readiness Profile</li>
-              <li>Recommended student door</li>
-              <li>Parent and mentor summaries</li>
-              <li>Passport badge and proof task</li>
-              <li>Cohort intelligence dashboard</li>
+              <li>Recommended AYTE Operating System</li>
+              <li>Proof task and next-step momentum</li>
+              <li>Afrique Passport identity marker</li>
+              <li>Badge and certificate eligibility signals</li>
+              <li>Transition intelligence dashboard</li>
             </ul>
           </div>
         </div>
 
         <div class="two-col">
+          <article class="plain-section featured">
+            <h3>NIA Youth Transition</h3>
+            <p>For older youth and post-school transition. It connects to AYTE Operating Systems and helps learners move into proof, opportunity, stability, enterprise, leadership, and healthier life decisions.</p>
+            <div class="pill-row">
+              <span>Work Readiness</span>
+              <span>Venture Builder</span>
+              <span>Emerging Leaders</span>
+              <span>Inner Stability</span>
+              <span>Life Relationships</span>
+            </div>
+          </article>
           <article class="plain-section">
             <h3>NIA School</h3>
             <p>For learners in school. It uses student-safe language and focuses on self-understanding, learning rhythm, belonging, future readiness, initiative, and teamwork.</p>
-            <div class="pill-row">
+            <div class="pill-row muted">
               <span>Know Yourself</span>
               <span>Belong Well</span>
               <span>Future Ready</span>
               <span>Solve & Build</span>
               <span>Lead With Others</span>
-            </div>
-          </article>
-          <article class="plain-section">
-            <h3>NIA Life</h3>
-            <p>For older youth and post-school transition. It connects to AYTE Operating Systems: Work Readiness, Venture Builder, Emerging Leaders, Inner Stability, and Life Relationships.</p>
-            <div class="pill-row muted">
-              <span>Proof</span>
-              <span>Passport</span>
-              <span>Badges</span>
-              <span>Recommendations</span>
             </div>
           </article>
         </div>
@@ -334,17 +354,37 @@
       </section>
 
       <section class="view" id="lifeView">
-        <div class="panel life-panel">
-          <p class="tag">NIA Life</p>
-          <h2>The older-youth journey stays connected.</h2>
-          <p>NIA Life will serve learners who have moved beyond school pathway reflection into life, work, enterprise, stability, relationships, and leadership transitions. It uses the same Passport memory and Transition Intelligence System.</p>
-          <div class="life-map">
-            <span>Work Readiness</span>
-            <span>Venture Builder</span>
-            <span>Emerging Leaders</span>
-            <span>Inner Stability</span>
-            <span>Life Relationships</span>
-          </div>
+        <div class="youth-grid">
+          <article class="panel life-panel">
+            <p class="tag">2026 Primary Journey</p>
+            <h2>NIA Youth Transition</h2>
+            <p>This is the main AYTE 2026 experience. NIA helps older youth find the right door, complete reflection, build proof, unlock Passport identity markers, and receive the next recommended step.</p>
+            <div class="life-map">
+              <span>Work Readiness</span>
+              <span>Venture Builder</span>
+              <span>Emerging Leaders</span>
+              <span>Inner Stability</span>
+              <span>Life Relationships</span>
+            </div>
+          </article>
+          <article class="panel youth-flow">
+            <h2>Youth Transition Flow</h2>
+            <div class="flow-step"><strong>1</strong><span>NIA reads the learner's current transition and recommends one primary OS.</span></div>
+            <div class="flow-step"><strong>2</strong><span>The learner starts a Micro, Mini, or Prove product inside Skills Compass.</span></div>
+            <div class="flow-step"><strong>3</strong><span>NIA captures reflection, proof, confidence, support needs, and next action.</span></div>
+            <div class="flow-step"><strong>4</strong><span>Afrique Passport updates with badge status, proof evidence, and certificate eligibility.</span></div>
+          </article>
+          <article class="panel youth-proof">
+            <h2>Sample 2026 Badges</h2>
+            <div class="badge-grid">
+              <span>Ready Self</span>
+              <span>Work Ready</span>
+              <span>Opportunity Spotter</span>
+              <span>Structured Builder</span>
+              <span>Boundary Clear</span>
+              <span>Systems-Aware</span>
+            </div>
+          </article>
         </div>
       </section>
     </main>
