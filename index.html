@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIA by Afrique | School Transition Readiness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" data-route="home">
+        <img src="assets/afrique-logo.png" alt="Afrique Consult logo">
+        <span>
+          <strong>NIA</strong>
+          <small>by Afrique</small>
+        </span>
+      </a>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-route="home">Home</button>
+        <button class="nav-item" data-route="school">NIA School</button>
+        <button class="nav-item" data-route="profile">Readiness Profile</button>
+        <button class="nav-item" data-route="passport">Afrique Passport</button>
+        <button class="nav-item" data-route="dashboard">Cohort Dashboard</button>
+        <button class="nav-item" data-route="life">NIA Life</button>
+      </nav>
+
+      <div class="side-note">
+        <span class="status-dot"></span>
+        <p>Prototype mode: learner data is saved only in this browser.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Grade 9 Transition Readiness</p>
+          <h1 id="pageTitle">NIA School</h1>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" id="seedDemoBtn">Load demo learners</button>
+          <button class="primary-btn" data-route="school">Start profile</button>
+        </div>
+      </header>
+
+      <section class="view active" id="homeView">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <p class="tag">One NIA house. Two age-safe journeys.</p>
+            <h2>Help learners reflect before they choose.</h2>
+            <p>NIA School guides Grade 9 learners to understand strengths, pressure, support, pathway interests, and their next safe proof task before Senior School pathway selection.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-route="school">Open NIA School</button>
+              <button class="secondary-btn" data-route="life">Preview NIA Life</button>
+            </div>
+          </div>
+          <div class="journey-card">
+            <div class="mini-logo">
+              <img src="assets/afrique-logo.png" alt="">
+            </div>
+            <h3>NIA School Output</h3>
+            <ul class="check-list">
+              <li>Transition Readiness Profile</li>
+              <li>Recommended student door</li>
+              <li>Parent and mentor summaries</li>
+              <li>Passport badge and proof task</li>
+              <li>Cohort intelligence dashboard</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <article class="plain-section">
+            <h3>NIA School</h3>
+            <p>For learners in school. It uses student-safe language and focuses on self-understanding, learning rhythm, belonging, future readiness, initiative, and teamwork.</p>
+            <div class="pill-row">
+              <span>Know Yourself</span>
+              <span>Belong Well</span>
+              <span>Future Ready</span>
+              <span>Solve & Build</span>
+              <span>Lead With Others</span>
+            </div>
+          </article>
+          <article class="plain-section">
+            <h3>NIA Life</h3>
+            <p>For older youth and post-school transition. It connects to AYTE Operating Systems: Work Readiness, Venture Builder, Emerging Leaders, Inner Stability, and Life Relationships.</p>
+            <div class="pill-row muted">
+              <span>Proof</span>
+              <span>Passport</span>
+              <span>Badges</span>
+              <span>Recommendations</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="schoolView">
+        <div class="workflow">
+          <div class="panel narrow">
+            <h2>NIA School Profile</h2>
+            <p class="soft">Complete the learner reflection. NIA will generate a profile, summaries, badge, and Passport entry.</p>
+            <div class="progress-rail" aria-label="Form progress">
+              <span class="progress-step active">1</span>
+              <span class="progress-step">2</span>
+              <span class="progress-step">3</span>
+            </div>
+          </div>
+
+          <form class="panel form-panel" id="niaForm">
+            <div class="form-grid">
+              <label>
+                Learner name
+                <input required name="name" placeholder="e.g. Amina Otieno">
+              </label>
+              <label>
+                School or cohort
+                <input required name="school" placeholder="e.g. Umoja Junior School">
+              </label>
+              <label>
+                County
+                <input name="county" placeholder="e.g. Nairobi">
+              </label>
+              <label>
+                Grade
+                <select name="grade">
+                  <option>Grade 9</option>
+                  <option>Grade 8</option>
+                  <option>Grade 10</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="question-block">
+              <h3>Reflection Questions</h3>
+              <p class="soft">These are not exam questions. They help NIA understand the learner's transition readiness.</p>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                What do people often trust you to do?
+                <textarea name="strengths" required placeholder="Help others, organise work, explain ideas, solve small problems..."></textarea>
+              </label>
+              <label>
+                Which school activities or subjects pull your attention?
+                <textarea name="interests" required placeholder="Science projects, business ideas, sports, art, writing, helping people..."></textarea>
+              </label>
+              <label>
+                What makes this transition feel hard or confusing?
+                <textarea name="pressure" required placeholder="Fear of choosing wrong, family expectations, low confidence, too many options..."></textarea>
+              </label>
+              <label>
+                Who can support you as you think about pathways?
+                <textarea name="support" required placeholder="Parent, teacher, mentor, older sibling, counsellor, friend..."></textarea>
+              </label>
+            </div>
+
+            <div class="slider-grid">
+              <label>
+                Learning confidence
+                <input type="range" name="confidence" min="1" max="10" value="6">
+                <span class="range-value" data-for="confidence">6/10</span>
+              </label>
+              <label>
+                Pressure level
+                <input type="range" name="pressureLevel" min="1" max="10" value="5">
+                <span class="range-value" data-for="pressureLevel">5/10</span>
+              </label>
+              <label>
+                Digital boundary confidence
+                <input type="range" name="digital" min="1" max="10" value="5">
+                <span class="range-value" data-for="digital">5/10</span>
+              </label>
+              <label>
+                Help-seeking confidence
+                <input type="range" name="helpSeeking" min="1" max="10" value="5">
+                <span class="range-value" data-for="helpSeeking">5/10</span>
+              </label>
+            </div>
+
+            <div class="door-picker">
+              <h3>Which door feels closest right now?</h3>
+              <div class="door-grid">
+                <label><input type="radio" name="door" value="Know Yourself" checked><span>Know Yourself</span></label>
+                <label><input type="radio" name="door" value="Belong Well"><span>Belong Well</span></label>
+                <label><input type="radio" name="door" value="Future Ready"><span>Future Ready</span></label>
+                <label><input type="radio" name="door" value="Solve & Build"><span>Solve & Build</span></label>
+                <label><input type="radio" name="door" value="Lead With Others"><span>Lead With Others</span></label>
+              </div>
+            </div>
+
+            <div class="consent-box">
+              <label class="checkbox-line">
+                <input type="checkbox" name="consent" required>
+                <span>I confirm this is a demo entry and summaries should protect the learner's private reflections.</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="reset" class="secondary-btn">Clear</button>
+              <button type="submit" class="primary-btn">Generate profile</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="profileView">
+        <div id="emptyProfile" class="empty-state">
+          <h2>No profile generated yet</h2>
+          <p>Start with NIA School to create a Grade 9 Transition Readiness Profile.</p>
+          <button class="primary-btn" data-route="school">Start NIA School</button>
+        </div>
+
+        <div id="profileContent" class="profile-layout hidden">
+          <article class="profile-card">
+            <div class="profile-head">
+              <div>
+                <p class="eyebrow">Learner profile</p>
+                <h2 id="profileName">Learner</h2>
+                <p id="profileMeta">Grade 9</p>
+              </div>
+              <span class="badge" id="profileBadge">Strength Spotter</span>
+            </div>
+            <div class="score-strip">
+              <div><strong id="confidenceScore">0</strong><span>Confidence</span></div>
+              <div><strong id="pressureScore">0</strong><span>Pressure</span></div>
+              <div><strong id="digitalScore">0</strong><span>Digital</span></div>
+              <div><strong id="supportScore">0</strong><span>Support</span></div>
+            </div>
+            <div class="insight-block">
+              <h3>Recommended Door</h3>
+              <p id="recommendedDoor">Know Yourself</p>
+            </div>
+            <div class="insight-grid">
+              <div>
+                <h3>Strength Signals</h3>
+                <p id="strengthSummary"></p>
+              </div>
+              <div>
+                <h3>Pathway Reflection</h3>
+                <p id="pathwaySummary"></p>
+              </div>
+              <div>
+                <h3>Support Need</h3>
+                <p id="supportSummary"></p>
+              </div>
+              <div>
+                <h3>Next 7-Day Action</h3>
+                <p id="nextAction"></p>
+              </div>
+            </div>
+          </article>
+
+          <aside class="summary-stack">
+            <article class="summary-card">
+              <h3>Parent Summary</h3>
+              <p id="parentSummary"></p>
+            </article>
+            <article class="summary-card">
+              <h3>Teacher / Mentor Summary</h3>
+              <p id="teacherSummary"></p>
+            </article>
+            <article class="summary-card accent">
+              <h3>Proof Task</h3>
+              <p id="proofTask"></p>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="passportView">
+        <div class="passport-shell">
+          <div class="passport-card">
+            <div class="passport-top">
+              <img src="assets/afrique-logo.png" alt="">
+              <div>
+                <p>Afrique Passport</p>
+                <h2 id="passportName">No learner yet</h2>
+              </div>
+            </div>
+            <div class="passport-number" id="passportId">AYTE-SCH-2026-000000</div>
+            <div class="passport-grid">
+              <div><span>Door</span><strong id="passportDoor">Pending</strong></div>
+              <div><span>Badge</span><strong id="passportBadge">Pending</strong></div>
+              <div><span>Proof</span><strong id="passportProof">Pending</strong></div>
+              <div><span>Status</span><strong>Self-built</strong></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Passport Timeline</h2>
+            <div class="timeline" id="passportTimeline">
+              <div class="timeline-item">
+                <span></span>
+                <p>Create a NIA School profile to update the learner Passport.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="dashboardView">
+        <div class="dashboard-grid">
+          <article class="metric-card">
+            <span>Total profiles</span>
+            <strong id="metricProfiles">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>High support need</span>
+            <strong id="metricSupport">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Most common door</span>
+            <strong id="metricDoor">None</strong>
+          </article>
+          <article class="metric-card">
+            <span>Badges issued</span>
+            <strong id="metricBadges">0</strong>
+          </article>
+        </div>
+
+        <div class="dashboard-body">
+          <article class="panel">
+            <h2>Cohort Door Distribution</h2>
+            <div id="barChart" class="bar-chart"></div>
+          </article>
+          <article class="panel">
+            <h2>Learner Summaries</h2>
+            <div class="learner-list" id="learnerList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="lifeView">
+        <div class="panel life-panel">
+          <p class="tag">NIA Life</p>
+          <h2>The older-youth journey stays connected.</h2>
+          <p>NIA Life will serve learners who have moved beyond school pathway reflection into life, work, enterprise, stability, relationships, and leadership transitions. It uses the same Passport memory and Transition Intelligence System.</p>
+          <div class="life-map">
+            <span>Work Readiness</span>
+            <span>Venture Builder</span>
+            <span>Emerging Leaders</span>
+            <span>Inner Stability</span>
+            <span>Life Relationships</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
